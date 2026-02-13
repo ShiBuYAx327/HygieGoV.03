@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการ - HygieGo Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="system-mode">
+
+    <div id="system-dashboard">
+        <div class="app-layout">
+            <aside class="sidebar">
+                <a href="index.html" class="brand-side" style="text-decoration:none; color:white; display:block; text-align:center; margin-bottom:20px;">
+                    <i class="fas fa-shield-alt"></i> HygieGo
+                    <div style="font-size:12px; opacity:0.7; font-weight:normal;">กลับสู่หน้าหลัก</div>
+                </a>
+
+                <div class="user-info">
+                    <div class="avatar" id="u-avatar">U</div>
+                    <div>
+                        <div id="u-name">User</div>
+                        <span id="role-badge" class="badge" style="font-size:10px;">USER</span>
+                    </div>
+                </div>
+
+                <nav class="menu">
+                    <a href="#" onclick="showView('view-customer'); return false;">
+                        <i class="fas fa-home"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="#" onclick="showView('view-admin'); return false;">
+                        <i class="fas fa-user-shield"></i> <span>Admin</span>
+                    </a>
+                </nav>
+
+                <div class="bottom-menu">
+                    <a href="#" onclick="db.logout()">
+                        <i class="fas fa-sign-out-alt"></i> <span>ออกจากระบบ</span>
+                    </a>
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <section id="view-customer" class="view-section">
+                    <div class="dashboard-container">
+
+                        <div style="margin-bottom: 25px;">
+                            <h2 style="color: #1e293b; margin-bottom: 8px;">👋 ยินดีต้อนรับ, <span id="user-name-display">User</span></h2>
+                            <p style="color: #64748b; font-size: 0.95rem;">ภาพรวมสถานะความสะอาดและมาตรฐานร้านของคุณ</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                            <div class="stat-card" style="border-left: 4px solid #3b82f6; display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <span class="stat-label">แพ็คเกจปัจจุบัน</span>
+                                    <div class="stat-value" id="active-package" style="color: #3b82f6;">Smart Standard</div>
+                                </div>
+                                <div style="background: #eff6ff; padding: 12px; border-radius: 10px; color: #3b82f6;">
+                                    <i class="fas fa-cube fa-lg"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card" style="border-left: 4px solid #f59e0b; display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <span class="stat-label">คิวของคุณ</span>
+                                    <div class="stat-value" id="user-queue" style="color: #f59e0b;">Q-101</div>
+                                    <small style="color: #f59e0b; font-size: 0.8rem; background: #fffbeb; padding: 2px 8px; border-radius: 4px;">สถานะ: รอตรวจสอบ</small>
+                                </div>
+                                <div style="background: #fffbeb; padding: 12px; border-radius: 10px; color: #f59e0b;">
+                                    <i class="fas fa-list-ol fa-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-grid-wrapper">
+
+                            <div class="stat-card">
+                                <h3 style="margin-bottom: 20px; color: #334155; font-size: 1.1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                                    <i class="fas fa-route" style="color: #10b981; margin-right: 8px;"></i> ติดตามสถานะการดำเนินงาน
+                                </h3>
+
+                                <div class="timeline-container">
+                                    <div class="timeline-item active">
+                                        <div class="timeline-marker"><i class="fas fa-check"></i></div>
+                                        <div class="timeline-content">
+                                            <h4>ตรวจสอบเอกสาร</h4>
+                                            <p>เอกสารครบถ้วนและถูกต้อง</p>
+                                            <span class="timeline-date">17 พ.ย. 2024</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item active">
+                                        <div class="timeline-marker"><i class="fas fa-check"></i></div>
+                                        <div class="timeline-content">
+                                            <h4>นัดหมายตรวจพื้นที่</h4>
+                                            <p>กำหนดวันตรวจ: <strong>25 ธันวาคม 2024</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker"><i class="fas fa-circle"></i></div>
+                                        <div class="timeline-content">
+                                            <h4>ตรวจสอบพื้นที่จริง</h4>
+                                            <p>รอการตรวจสอบจากผู้เชี่ยวชาญ</p>
+                                        </div>
+                                    </div>
+
+                                    <div id="extra-task-area"></div>
+
+                                </div>
+
+                                <div class="stat-card" style="display: flex; flex-direction: column;">
+                                    <h3 style="margin-bottom: 15px; font-size: 1rem; color: #334155;">
+                                        <i class="far fa-file-alt" style="color:#3b82f6; margin-right: 8px;"></i> เอกสารที่ส่ง
+                                    </h3>
+
+                                    <div id="document-list" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 15px; min-height: 150px;">
+                                        <i class="fas fa-folder-open" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 10px;"></i>
+                                        <p style="color:#94a3b8; font-size: 0.85rem;">ยังไม่มีเอกสาร</p>
+                                    </div>
+
+                                    <button class="btn-full-login" onclick="alert('ระบบอัปโหลดกำลังปรับปรุง')" style="margin: 0; width: 100%; font-size: 0.9rem; padding: 10px;">
+                    <i class="fas fa-cloud-upload-alt"></i> อัปโหลดเพิ่ม
+                </button>
+                                </div>
+
+                            </div>
+                        </div>
+                </section>
+
+                <section id="view-chat" class="view-section hidden">
+                    <div class="chat-container-full">
+                        <div class="chat-header-full">
+                            <div><i class="fas fa-comments"></i> ติดต่อเจ้าหน้าที่</div>
+                            <button onclick="window.toggleBot()" class="btn-bot-mode">AI Bot Mode</button>
+                        </div>
+                        <div class="chat-body-full" id="chat-body">
+                            <div class="chat-msg bot-msg">สวัสดีค่ะ 👋 มีอะไรให้ HygieGo ช่วยเหลือไหมคะ?</div>
+                        </div>
+                        <div id="chat-attach-preview" class="chat-attach-preview hidden"></div>
+                        <div class="chat-footer-full">
+                            <button class="chat-tool-btn" onclick="openImagePicker()"><i class="fas fa-image"></i></button>
+                            <button class="chat-tool-btn" onclick="openFilePicker()"><i class="fas fa-paperclip"></i></button>
+                            <input id="chat-image-input" type="file" accept="image/*" hidden />
+                            <input id="chat-file-input" type="file" hidden />
+                            <input type="text" id="chat-input" placeholder="พิมพ์ข้อความ..." onkeypress="handleChatEnter(event)">
+                            <button class="chat-send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-partner" class="view-section hidden">
+                    <h1>Partner Job Board</h1>
+                    <div id="partner-jobs"></div>
+                </section>
+
+                <section id="view-admin" class="view-section hidden">
+                    <div class="dashboard-container">
+
+                        <div style="margin-bottom: 30px;">
+                            <h2 style="color: #0f172a; margin-bottom: 20px;">🛠️ ระบบจัดการภาพรวม (Admin)</h2>
+                            <p style="color: #64748b; margin-bottom: 25px;">ยินดีต้อนรับผู้ดูแลระบบ นี่คือสถานะปัจจุบันของงานทั้งหมด</p>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                                <div class="stat-card" style="border-left: 5px solid #3b82f6;">
+                                    <span class="stat-label">งานทั้งหมด</span>
+                                    <span class="stat-value" id="stat-total">0</span>
+                                </div>
+                                <div class="stat-card" style="border-left: 5px solid #f59e0b;">
+                                    <span class="stat-label">กำลังดำเนินการ</span>
+                                    <span class="stat-value" id="stat-doing">0</span>
+                                </div>
+                                <div class="stat-card" style="border-left: 5px solid #10b981;">
+                                    <span class="stat-label">เสร็จสิ้นแล้ว</span>
+                                    <span class="stat-value" id="stat-done">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-panel">
+
+                            <div class="admin-toolbar">
+                                <div class="search-group">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="ค้นหาชื่อลูกค้า, งาน..." onkeyup="db.searchTasks(this.value)">
+                                </div>
+                                <button onclick="window.openTaskModal()" class="btn-primary-action">
+            <i class="fas fa-plus"></i> เพิ่มงานใหม่
+        </button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 30%; text-align: left;">ลูกค้า / รายละเอียด</th>
+                                            <th style="width: 20%; text-align: center;">สถานะ</th>
+                                            <th style="width: 25%; text-align: left;">กำหนดส่ง</th>
+                                            <th style="width: 25%; text-align: right;">จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-task-table">
+                                        <tr>
+                                            <td colspan="4" style="text-align:center; padding: 30px; color:#94a3b8;">กำลังโหลดข้อมูล...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                </section>
+
+                <section id="view-admin-tasks" class="view-section hidden"></section>
+                <section id="view-admin-queues" class="view-section hidden"></section>
+            </main>
+            </div>
+            </div>
+
+            <div id="task-modal" class="modal-overlay hidden">
+                <div class="modal-content login-theme" style="text-align:left;">
+                    <span class="close-modal" onclick="closeModal('task-modal')">&times;</span>
+                    <h2 style="margin-bottom:10px;">จัดการงาน Backend</h2>
+
+                    <input type="hidden" id="task-id" />
+
+                    <div class="input-group">
+                        <label>ระบุชื่อลูกค้า (ให้ตรงกับชื่อร้าน)</label>
+                        <input type="text" id="task-customer" placeholder="เช่น ร้านอาหารบ้านสวน" />
+                    </div>
+
+                    <div class="input-group">
+                        <label>ชื่องาน</label>
+                        <input type="text" id="task-title" placeholder="เช่น ล้างบ่อดักไขมัน" />
+                    </div>
+
+                    <div class="input-group">
+                        <label>รายละเอียด</label>
+                        <input type="text" id="task-desc" placeholder="ระบุรายละเอียดงานเพิ่มเติม..." />
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>สถานะ</label>
+                            <select id="task-status">
+                    <option value="todo">To do</option>
+                    <option value="doing">Doing</option>
+                    <option value="done">Done</option>
+                </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="mid" selected>Mid</option>
+                    <option value="high">High</option>
+                </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>วันครบกำหนด</label>
+                        <input type="date" id="task-due" />
+                    </div>
+
+                    <div class="admin-modal-actions">
+                        <button class="btn-full-login" onclick="window.saveTask()">บันทึกข้อมูล</button>
+                        <button class="btn-full-green" style="background:#eee;color:#333;" onclick="closeModal('task-modal')">ยกเลิก</button>
+                    </div>
+                </div>
+            </div>
+            <button class="dashboard-btn" onclick="showView('view-customer')">Dashboard</button>
+            <script src="script.js"></script>
+</body>
+
+</html>
